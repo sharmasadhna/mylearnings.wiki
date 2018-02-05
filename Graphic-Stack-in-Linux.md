@@ -22,3 +22,5 @@
 
 **Why not V4L2 ?**
 Well suited for video capture and specic video output devices but not for "complex" display controllers
+
+Source : https://events.static.linuxfound.org/sites/events/files/slides/brezillon-drm-kms.pdf
