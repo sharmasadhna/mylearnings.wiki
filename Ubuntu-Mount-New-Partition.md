@@ -12,9 +12,10 @@ b.	Partition->new->give name
 10.	If working delete /opt .
 We can resize a partition by following this link
 http://derekmolloy.ie/resize-a-virtualbox-disk/
-Also, in our OSD machines logicalVM is present eventhough the disk in storage shows increased size, when we do df –kh (/dev/dm-0) old size is only shown.
+Also, in our Ubuntu machines logicalVM is present eventhough the disk in storage shows increased size, when we do df –kh (/dev/dm-0) old size is only shown.
+
 To change this, below commands to be used:
-•	Lsblk : shows the logicalname for (/dev/dm-0) which is “ubuntu--vg-root “
-•	sudo lvextend -L +100G /dev/hsr9kor-vg/root
-•	sudo resize2fs /dev/ubuntu-vg/root
+1.   Lsblk : shows the logicalname for (/dev/dm-0) which is “ubuntu--vg-root “
+2.   sudo lvextend -L +100G /dev/hsr9kor-vg/root
+3.   sudo resize2fs /dev/ubuntu-vg/root
 After this df –kh, new size is shown 
