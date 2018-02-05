@@ -21,6 +21,11 @@
 * Developers are now encouraged to move to DRM/KMS
 
 **Why not V4L2 ?**
-Well suited for video capture and specic video output devices but not for "complex" display controllers
+Well suited for video capture and specific video output devices but not for "complex" display controllers
 
-Source : https://events.static.linuxfound.org/sites/events/files/slides/brezillon-drm-kms.pdf
+**Source :** 
+https://events.static.linuxfound.org/sites/events/files/slides/brezillon-drm-kms.pdf
+
+https://elinux.org/images/7/71/Elce11_dae.pdf
+
+
