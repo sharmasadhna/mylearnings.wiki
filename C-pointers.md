@@ -20,4 +20,6 @@ a = pa and a++ ARE ILLEGAL.
 
 **Common Mistakes:**
 1. Refer IMP POINT 1
-2. Illegal indirection
+2. Illegal indirection : eg
+ *p = (char *) malloc(100);    /* Malloc returns a pointer. so correct should be p = (char *) malloc(100) */
+ *p = `y';                  /*  If malloc fails p=NULL, so coorect should be error handling if (p !=NULL){*p= 'y';} */
