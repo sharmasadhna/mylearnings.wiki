@@ -17,3 +17,7 @@ pa = a and pa++.
 2. An Array is not a variable. 
 
 a = pa and a++ ARE ILLEGAL. 
+
+**Common Mistakes:**
+1. Refer IMP POINT 1
+2. Illegal indirection
