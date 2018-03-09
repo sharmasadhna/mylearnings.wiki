@@ -12,5 +12,8 @@ int *p;
 int a[10], x;
 int *pa;
 1. A pointer is a variable. We can do
+
 pa = a and pa++. 
-2. An Array is not a variable. a = pa and a++ ARE ILLEGAL. 
+2. An Array is not a variable. 
+
+a = pa and a++ ARE ILLEGAL. 
