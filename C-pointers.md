@@ -3,10 +3,15 @@
 **Need of pointer**: To do dynamic memory allocation
 
 **IMP Points to remember**:
-1. When a pointer is declared it does not point anywhere. You must set it to point somewhere before you use it.
+*When a pointer is declared it does not point anywhere. You must set it to point somewhere before you use it.
 int *p; 
 *p = 4; //program crash
-2. Pointer itself is stored in stack, the address which it points to is in heap. 
+*Pointer itself is stored in stack, the address which it points to is in heap. 
+*If a pointer in C is assigned to NULL, it means it is pointing to nothing.
+*Two pointers can be subtracted to know how many elements are available between these two pointers.
+*But, Pointer addition, multiplication, division are not allowed.
+*The size of any pointer is 2 byte (for 16 bit compiler).
+
 
 **Array & Pointers**
 int a[10], x;
