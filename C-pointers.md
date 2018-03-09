@@ -1,9 +1,16 @@
-Pointer : variable which holds address of another variable
+**Pointer** : variable which holds address of another variable
 
-Need of pointer: To do dynamic memory allocation
+**Need of pointer**: To do dynamic memory allocation
 
-IMP Points to remember:
+**IMP Points to remember**:
 1. When a pointer is declared it does not point anywhere. You must set it to point somewhere before you use it.
 int *p; 
 *p = 4; //program crash
 2. Pointer itself is stored in stack, the address which it points to is in heap. 
+
+**Array & Pointers**
+int a[10], x;
+int *pa;
+1. A pointer is a variable. We can do
+pa = a and pa++. 
+2. An Array is not a variable. a = pa and a++ ARE ILLEGAL. 
