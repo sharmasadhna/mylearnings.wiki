@@ -26,7 +26,7 @@ a = pa and a++ ARE ILLEGAL.
 
 **Dynamic Allocation**
 4 library functions defined under <stdlib.h> for dynamic memory allocation.
-* malloc() : Allocates requested size of bytes and returns a pointer first byte of allocated space
-* calloc() : Allocates space for an array elements, initializes to zero and then returns a pointer to memory
+* malloc() : Allocates requested size of bytes and returns a pointer first byte of allocated space; If the space is insufficient, allocation fails and returns NULL pointer.
+* calloc() : Allocates space for an array elements, initializes to zero and then returns a pointer to memory; calloc stands for "contiguous allocation"
 * free() : deallocate the previously allocated space
 * realloc() : Change the size of previously allocated space
