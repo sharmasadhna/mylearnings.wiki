@@ -6,3 +6,9 @@ char *p = s;
  p++;
  return p-s;
 }
+
+**strcpy:**
+void strcpy(char *s, char *t)
+{ 
+ while ( (*s++ = *t++) != `\0');
+}
