@@ -17,7 +17,9 @@ int main()
 }
 
 
-IMP LINK for Programs: https://www.programiz.com/c-programming/examples/access-array-pointer
+**IMP LINK for Programs:**  
+https://www.programiz.com/c-programming/examples/access-array-pointer
+
     Find Largest Element of an Array
     Print an Integer (Entered by the User)
     Sort Elements in Lexicographical Order (Dictionary Order)
