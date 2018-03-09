@@ -29,4 +29,4 @@ a = pa and a++ ARE ILLEGAL.
 * malloc() : Allocates requested size of bytes and returns a pointer first byte of allocated space; If the space is insufficient, allocation fails and returns NULL pointer.
 * calloc() : Allocates space for an array elements, initializes to zero and then returns a pointer to memory; calloc stands for "contiguous allocation"
 * free() : deallocate the previously allocated space
-* realloc() : Change the size of previously allocated space
+* realloc(ptr, newsize) : Change the size of previously allocated space
