@@ -24,7 +24,7 @@ a = pa and a++ ARE ILLEGAL.
  *p = (char *) malloc(100);    /* Malloc returns a pointer. so correct should be p = (char *) malloc(100) */
  *p = `y';                  /*  If malloc fails p=NULL, so coorect should be error handling if (p !=NULL){*p= 'y';} */
 
-Dynamic Allocation
+**Dynamic Allocation**
 4 library functions defined under <stdlib.h> for dynamic memory allocation.
 * malloc() : Allocates requested size of bytes and returns a pointer first byte of allocated space
 * calloc() : Allocates space for an array elements, initializes to zero and then returns a pointer to memory
