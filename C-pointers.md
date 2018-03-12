@@ -51,5 +51,6 @@ a = pa and a++ ARE ILLEGAL.
 * ptr = &j;            /* error: assignment of read-only variable ‘ptr’*/
 * *ptr = 100;   /*  error: assignment of read-only location ‘*ptr’*/
 
-   
+**Dangling Pointer**
     
+**Memory Leak**
