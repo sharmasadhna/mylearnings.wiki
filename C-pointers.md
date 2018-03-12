@@ -35,3 +35,12 @@ a = pa and a++ ARE ILLEGAL.
 * calloc() : Allocates space for an array elements, initializes to zero and then returns a pointer to memory; calloc stands for "contiguous allocation"
 * free() : deallocate the previously allocated space
 * realloc(ptr, newsize) : Change the size of previously allocated space
+
+**Pointer To constant**
+* const int *ptr;
+* int const *ptr;
+* *ptr=5 //wrong
+
+**Constant pointer:**
+int *const ptr = &i;
+ptr =&j; //wrong
