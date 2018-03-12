@@ -39,8 +39,17 @@ a = pa and a++ ARE ILLEGAL.
 **Pointer To constant**
 * const int *ptr;
 * int const *ptr;
-* *ptr=5 //wrong
+* *ptr=5 /*error: assignment of read-only location ‘*ptr’ */
 
 **Constant pointer:**
 int *const ptr = &i;
-ptr =&j; //wrong
+ptr =&j; /*error: assignment of read-only variable ptr */
+
+**constant pointer to constant**
+* const int *const ptr = &i;        
+* printf("ptr: %d\n", *ptr); 
+* ptr = &j;            /* error: assignment of read-only variable ‘ptr’*/
+* *ptr = 100;   /*  error: assignment of read-only location ‘*ptr’*/
+
+   
+    
