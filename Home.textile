@@ -11,4 +11,10 @@ nm --print-size --size-sort --radix=d a.out : size of all symbols in decimal for
 * Ltrace : library calls
 **NOTE : **Symbol table: created by all functions and global vars
 
+**Some questions:**
+
+How many address bits are required to represent 4K memory ?
+Ans. 12 address bits are required for representing 4K memory, as
+4K = 2^2 x 2^10  = 2^12
+Therefore 1K = 1024 = 210
 
