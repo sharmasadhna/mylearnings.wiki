@@ -36,14 +36,13 @@
 
 **How to check module_layout of a module:** 
 
-#modprobe --dump-modversions module.ko | grep module_layout 
+                  #modprobe --dump-modversions module.ko | grep module_layout 
 
 **Reason of failure:**
 
 With kernels built with the CONFIG_MODVERSIONS, the version number can differ, but the layout of the data structures must be the same.With this option, in addition to the headers, modules need to be compiled against the proper Module.symvers; module_layout : is set in ~/kernel_dir/.Module.symvers;
 
 **Solution:** 
-
-# vi .config >>
+#vi .config >>
                   CONFIG_MODVERSIONS=n
 
