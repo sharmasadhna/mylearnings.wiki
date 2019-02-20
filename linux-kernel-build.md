@@ -9,10 +9,15 @@ make -j$PROC ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE <uImage/bzImage/ none: by d
 **To build kernel, with same version of kernel on running machine:**
 
 #vi .config >>
+
 CONFIG_LOCALVERSION="<minor no of kernel version of running machine>"
+
 CONFIG_LOCALVERSION_AUTO=n
+
 #vi scripts/setlocalversion >>
+
                   if $short; then
+
                   #       echo "+"
 
 **build kernel modules:**
