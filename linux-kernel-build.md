@@ -10,9 +10,9 @@ make -j$PROC ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE <uImage/bzImage/ none: by d
 
 #vi .config >>
 
-CONFIG_LOCALVERSION="<minor no of kernel version of running machine>"
+                  CONFIG_LOCALVERSION="<minor no of kernel version of running machine>"
 
-CONFIG_LOCALVERSION_AUTO=n
+                  CONFIG_LOCALVERSION_AUTO=n
 
 #vi scripts/setlocalversion >>
 
