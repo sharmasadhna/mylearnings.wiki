@@ -35,9 +35,11 @@ make -j$PROC ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE modules_install INSTALL_MOD
  #modprobe --dump-modversions module.ko | grep module_layout 
 
 **Reason of failure: **
+
 With kernels built with the CONFIG_MODVERSIONS, the version number can differ, but the layout of the data structures must be the same.With this option, in addition to the headers, modules need to be compiled against the proper Module.symvers; module_layout : is set in ~/kernel_dir/.Module.symvers;
 
 **Solution:** 
+
 # vi .config >> 
                   CONFIG_MODVERSIONS=n
 
