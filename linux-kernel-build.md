@@ -45,5 +45,6 @@ With kernels built with the CONFIG_MODVERSIONS, the version number can differ, b
 **Solution:** 
 
 #vi .config >>
+
                   CONFIG_MODVERSIONS=n
 
