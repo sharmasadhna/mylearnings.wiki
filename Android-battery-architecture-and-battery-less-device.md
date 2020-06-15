@@ -1,3 +1,5 @@
+https://medium.com/@pal.mohit.singh/android-battery-architecture-code-and-additions-1db58c7aa086
+
 **KERNEL:**
 
 ├── drivers/acpi/battery.c --> create sysfs entries for battery related info
@@ -46,34 +48,34 @@ https://android.googlesource.com/platform/hardware/interfaces/+/master/health/2.
 
 device/x/x/health/HealthService.cpp
 
-#include <health2/service.h>
+`#include <health2/service.h>`
 
-#include <healthd/healthd.h>
+`#include <healthd/healthd.h>`
 
-int main() { return health_service_main("default"); }
+`int main() { return health_service_main("default"); }`
 
-void healthd_board_init(struct healthd_config*) {}
+`void healthd_board_init(struct healthd_config*) {}`
 
-int healthd_board_battery_update(struct android::BatteryProperties *props) {
+`int healthd_board_battery_update(struct android::BatteryProperties *props) {`
 
-    // return 0 to log periodic polled battery status to kernel log
+ `// return 0 to log periodic polled battery status to kernel log`
 
-    if (! props->batteryPresent){
+`if (! props->batteryPresent){`
 
-    props->chargerAcOnline=true;
+`props->chargerAcOnline=true;`
 
-    props->batteryPresent = true;
+`props->batteryPresent = true;`
 
-    props->batteryStatus = android::BATTERY_STATUS_CHARGING;
+`props->batteryStatus = android::BATTERY_STATUS_CHARGING;`
 
-    props->batteryHealth = android::BATTERY_HEALTH_GOOD;
+`props->batteryHealth = android::BATTERY_HEALTH_GOOD;`
 
-    props->batteryFullCharge = 100;
+`props->batteryFullCharge = 100;`
 
-    props->batteryLevel = 100;
+`props->batteryLevel = 100;`
 
-    }
+`}`
 
-return 0;
+`return 0;`
 
-    }
+`}`
