@@ -15,3 +15,7 @@ _We can build kernel seperately (make inside kernel directory) and boot.img (mak
 ![](https://github.com/sharmasadhna/mylearnings/blob/master/Boot_Recovery_ImageFormat.JPG)
 ![](https://github.com/sharmasadhna/mylearnings/blob/master/BootSequence.JPG)
 ![](https://github.com/sharmasadhna/mylearnings/blob/master/WhatGoesWhere.JPG)
+
+IMX6 : To create storage partitions, use MFGTool
+
+![](https://github.com/sharmasadhna/mylearnings/blob/master/StoragePartitions.JPG)
