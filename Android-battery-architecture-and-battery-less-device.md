@@ -79,3 +79,16 @@ device/x/x/health/HealthService.cpp
 `return 0;`
 
 `}`
+
+
+also changed: 
+DEFAULT_PERIODIC_CHORES_INTERVAL_FAST & DEFAULT_PERIODIC_CHORES_INTERVAL_SLOW  from 60 to 30 seconds
+
+periodic_chores_interval_fast, periodic_chores_interval_slow: intervals at which healthd wakes up to poll health state and perform periodic chores,
+in units of seconds:
+
+**periodic_chores_interval_fast**: is used while the device is not in suspend, or in suspend and connected to a charger (to watch for battery
+overheat due to charging). The default value is 60 (1 minute). Value -1 turns off periodic chores (and wakeups) in these conditions.
+
+**periodic_chores_interval_slow**: is used when the device is in suspend and not connected to a charger (to watch for a battery drained to zero
+remaining capacity).  The default value is 600 (10 minutes).  Value -1 tuns off periodic chores (and wakeups) in these conditions.
