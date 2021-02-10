@@ -1,3 +1,30 @@
+**How the battery level is displayed to user:**
+Android’s BatteryMonitor, read the linux /sys interface to get appropriate battery levels.
+
+All battery variables are read from: /sys/class/power_supply/BAT0/uevent
+
+The /sys/ interface receives all the information from acpi linux kernel driver (/drivers/acpi/battery*)
+
+And acpi driver receives these information from the BIOS/UEFI.
+
+In brief this is the flow of Battery information in Android system:
+BIOS--> acpi driver--> /sys/* --> Android BatteryMonitor --> User space.
+
+
+**What went wrong with old batteries (battery level not showing at all in Android 9 kernel- 5.4 and battery level -ve in Android 7 kernel 4.9 ):**
+
+battery level in /sys/ class is calculated as: POWER_SUPPLY_CAPACITY = POWER_SUPPLY_CHARGE_NOW/POWER_SUPPLY_CHARGE_FULL *100.
+
+**In kernel 4.19**, where we get –ve value for battery capacity(level), there is no value displayed for POWER_SUPPLY_CHARGE_FULL.
+
+sysfs_add_battery --> creates the sysfs interfaces for all battery properties --> charge, level etc...
+
+**In Kernel 5.4**, new acpi driver, if the battery takes sometime, then battery capacity was set to invalid, and no sysfs entry was created for the same 
+
+If sysfs_add_battery, battery capacity is invalid still create sysfs interface, and call acpi_battery_refresh() in acpi_battery_get_property(), this will 
+update battery property after 30 seconds, when HealthHAL polls for battery status
+
+
 https://medium.com/@pal.mohit.singh/android-battery-architecture-code-and-additions-1db58c7aa086
 
 **KERNEL:**
