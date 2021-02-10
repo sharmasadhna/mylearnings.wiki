@@ -1,5 +1,8 @@
 Ramdisk:
-A ramdisk is a set of blocks that gets copied to an allocated chunk of memory, then treated as a block device. A normal filesystem is created on the ramdisk. 
+an initial boot stage with a temporary root file-system. This root file-system can contain user-space helpers which do the hardware detection, module loading and device discovery necessary to get the real root file-system mounted.
+
+Initial temporary boot file system is needed, because kernel loading completes with kernel module loading, but they are present on /lib/modules, but where is this? so created ramdisk (minimal temporary RFS)
+ 
 The initrd (initial ramdisk) is a ramdisk that is mounted during bootup.
 
 initrd and initramfs, Both used for early/basic rfs before the actual rfs is loaded.
