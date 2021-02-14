@@ -1,3 +1,5 @@
+_**https://github.com/sharmasadhna/mylearnings/wiki/Improved-Wifi-Roaming-Behavior and https://github.com/sharmasadhna/mylearnings/wiki/WIFi-Roaming-terminologies-and-project-problem-statement**_
+
 **WPA supplicant : supplicant supports WEP,WPA,WPA2 security, runs on client station, responsible for:**
 1. key negotiation with Authenticator 
 2. Handles roaming
