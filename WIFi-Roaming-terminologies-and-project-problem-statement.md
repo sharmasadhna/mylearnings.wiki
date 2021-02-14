@@ -39,3 +39,6 @@ Channels and Bands have to be properly checked when installing AP's, to ensure r
 
 Also signal strength (dB) is important to decide when to allow Roaming (-65 dB was good, for our project)
 _https://www.metageek.com/training/resources/wifi-signal-strength-basics.html_ 
+
+
+_**Check : https://github.com/sharmasadhna/mylearnings/wiki/Improved-Wifi-Roaming-Behavior and https://github.com/sharmasadhna/mylearnings/wiki/wpa_supplicant**_
