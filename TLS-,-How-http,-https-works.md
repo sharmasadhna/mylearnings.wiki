@@ -47,7 +47,9 @@ SOLUTION to TLS 1.2: Diffie-Helmann --> TLS 1.3
 2. sessionKey (privKey) = PrivKey_Client + PubKey_Client + PrivKey_Server, 
 3. never ever send PrivKey_Client or PrivKey_Server, can send PubKey_Client, or (PubKey_Client + PrivKey_Client = publicKey) or (PubKey_Server + PrivKey_Client = publicKey)
 
-**_Keys are only numbers_**
+NOTE: 
+1. Keys are only numbers
+2. PrivKey_Client & PrivKey_Server, are not kept, they are destroyed each time, and regenerated again. 
 
 TLS 1.3
 1.  Client : Hey I am client, I support diffie-heilmann (only choise with TLS 1.3), choice for what symm Algorithm to use is given to server
