@@ -58,6 +58,29 @@ TLS 1.3
    Server : sends PubKey_Client + PrivKey_Server to Client, handshake finished ... 
 3. Client will use from server this (PubKey_Client + PrivKey_Server) + PrivKey_Client = Got sessionKey
 
-Keyexchange is secure and both Client and Server have the masterSessionKey in 2 round trips only so faster also 
+Now, client and server actual Data begins
 
-Now, client and server actualData begins
+Key exchange is secure and both Client and Server have the masterSessionKey in 2 round trips only so faster also 
+
+https://www.youtube.com/watch?v=PPt7yvBtGRI
+
+https://www.youtube.com/watch?v=r1nJT63BFQ0
+
+**Still ISSUE:**  : with IP spoofing, one can present itself as Client or Server, because there is no way, to prove that they are Client or Server.
+(IP address is not the proof, at router someone can sniff it and change). For example in 1st Step, in spoofer can intercept  PubKey_Client and (PrivKey_Client + PubKey_Client), and generate master session Key, and send it's own keys, and Client also generates session key for same... and communication happens between wrong parties. This was because Client had no mechanism to ensure that the Key received from Server are from genuine server.
+
+Checkout http://www.steves-internet-guide.com/ssl-certificates-explained/  for more information
+
+**Solution : Certificates from Certificate Authority**  
+
+1. Client have Root certificates installed in the OS, Browser have all the certificates from CA (ex: verizon) from all around the world
+2. Server request the certificate from CA, and install certificate on their WebServers, certificate = (serverPubKey + signed with CA privKey) their is whole chain of certificate until Root certificate.
+3. Client says "hello" 1st step from TLS 1.3, server receives PubKey_Client and (PrivKey_Client + PubKey_Client)
+4. server sends certificate + (PubKey_Client + PrivKey_Server = this is some randomNo)
+5. Client verifies certificate, (decrypt with Root certificate) finally get PubKey_Server --> send response to server, verified, server generates master SessionKey
+6. Client takes (PubKey_Client + PrivKey_Server)+PrivKey_Client, generates master sessionKey.
+
+Now, when someone sniff and send their own publicKey in their certificate, since it's not genuine, Client will not verify this... and cannot proceed.
+
+Said everything, 100 % security is not guaranteed, CA were also hacked in past.
+
