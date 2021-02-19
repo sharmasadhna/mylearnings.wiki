@@ -1,8 +1,11 @@
+udhcpc == Micro-dhcp-client for embedded systems, 
+handle all options on commandline, and call external scripts for interface configurations
+
 To enable Wifi, ethernet coexistence, make ethernet default network score lower than wifi. This makes wifi, the default network interface, then we enable eth0 using routing table and ip rules.
 
 **``frameworks/opt/net/ethernet/java/com/android/server/ethernet/EthernetNetworkFactory.java``**
   
-====make ethernet default network score lower than wifi
+====make ethernet default network score lower than wifi, and call try_eth_dual.cfg
 
 **frameworks/base/***
 
@@ -10,7 +13,7 @@ To enable Wifi, ethernet coexistence, make ethernet default network score lower 
 
 **b/services/core/java/com/android/server/ConnectivityService.java**
 
--== Call script for ethernet routing table== 
+-== Call script for ethernet routing table, based on if interface is up=try_eth_dual.cfg and down=try_remove_eth_dual.cfg== 
 
 **try_eth_dual.cfg **
 
