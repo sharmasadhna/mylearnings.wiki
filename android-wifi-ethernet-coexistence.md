@@ -1,6 +1,8 @@
 udhcpc == Micro-dhcp-client for embedded systems, 
 handle all options on commandline, and call external scripts for interface configurations
 
+See this example for similar case:   https://www.raspberrypi.org/forums/viewtopic.php?t=278033
+
 To enable Wifi, ethernet coexistence, make ethernet default network score lower than wifi. This makes wifi, the default network interface, then we enable eth0 using routing table and ip rules.
 
 **``frameworks/opt/net/ethernet/java/com/android/server/ethernet/EthernetNetworkFactory.java``**
