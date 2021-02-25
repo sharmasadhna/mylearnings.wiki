@@ -33,9 +33,8 @@ https://medium.com/@pal.mohit.singh/android-battery-architecture-code-and-additi
 
 ├── drivers/acpi/battery.c --> create sysfs entries for battery related info
 
-**HAL :**
-
-system/core/healthd/*
+**system/core/healthd/**  default /bin/healthd, it has /etc/init/healthd.rc, uses health@2.0-impl(static library) and health@2.0(shared library) from hardware/interfaces...
+ 
 Read values from sysfs path
 
 ├── BatteryMonitor.cpp
