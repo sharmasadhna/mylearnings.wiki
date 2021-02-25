@@ -7,6 +7,7 @@
 int *p; 
 *p = 4; //program crash
 *Pointer itself is stored in stack, the address which it points to is in heap. 
+
 *If a pointer in C is assigned to NULL, it means it is pointing to nothing.
 *Two pointers can be subtracted to know how many elements are available between these two pointers.
 *But, Pointer addition, multiplication, division are not allowed.
@@ -27,7 +28,7 @@ a = pa and a++ ARE ILLEGAL.
 1. Refer IMP POINT 1
 2. Illegal indirection : eg
  *p = (char *) malloc(100);    /* Malloc returns a pointer. so correct should be p = (char *) malloc(100) */
- *p = `y';                  /*  If malloc fails p=NULL, so coorect should be error handling if (p !=NULL){*p= 'y';} */
+ *p = `y';                  /*  If malloc fails p=NULL, so correct should be error handling if (p !=NULL){*p= 'y';} */
 
 **Dynamic Allocation**
 4 library functions defined under <stdlib.h> for dynamic memory allocation.
@@ -52,5 +53,8 @@ a = pa and a++ ARE ILLEGAL.
 * *ptr = 100;   /*  error: assignment of read-only location ‘*ptr’*/
 
 **Dangling Pointer**
+case1: after free, dereference pointer --> seg fault
+case2: return local variable(not static) address from function --> undefined behaviour 
     
 **Memory Leak**
+case: did malloc but never freed the heap memory
