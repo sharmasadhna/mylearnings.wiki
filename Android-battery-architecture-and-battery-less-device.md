@@ -3,7 +3,7 @@ Android’s BatteryMonitor, read the linux /sys interface to get appropriate bat
 
 All battery variables are read from: /sys/class/power_supply/BAT0/uevent
 
-The /sys/ interface receives all the information from acpi linux kernel driver (/drivers/acpi/battery*)
+The /sys/ interface receives all the information from acpi linux kernel driver (/drivers/acpi/battery*) https://wiki.archlinux.org/index.php/ACPI_modules 
 
 And acpi driver receives these information from the BIOS/UEFI.
 
