@@ -12,5 +12,15 @@ The GDB client (running on host) connect to the GDB server (running on the targe
 * Connect to the server with: target remote <TARGET>:<PORT>
 
 
+Create .gdbinit in home folder to save configurations, like set solib-search-path <lib_path>, set sysroot <lib_path>
+
+debugging with separate .debug files,  
+https://sourceware.org/gdb/onlinedocs/gdb/Separate-Debug-Files.html
+
+How to generate such .debug files, sol: objcopy+strip <above link also mentioned the steps >
+
+https://stackoverflow.com/questions/866721/how-to-generate-gcc-debug-symbol-outside-the-build-target
+
+
 
 
