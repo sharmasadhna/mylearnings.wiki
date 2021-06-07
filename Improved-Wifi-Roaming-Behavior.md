@@ -140,5 +140,7 @@ The code herefore is on the same location as above and can be found in wpa_suppl
 
 ### Why “minimum” and “maximum” ?
  
+![](https://github.com/sharmasadhna/mylearnings/blob/master/wpa2.png)
+
 Imagine you have a building where the AP coverage is well done with a threshold of -65dB. That means when you pass from one to the other you will have the condition met that the one you are connected to has worser than -65 and there’s another new one which is better than -65, meaning that you will roam. Imagine there are places where this coverage is not fulfilled, maybe alongside the wall in this building. It may happen that the one you are connected to is worser than -65 and there’s another new one which you’re not already in range of better than -65, it will not roam and the connection may be lost. To avoid this, the maximum is introduced which is somehow a second level threshold for roaming in worser conditions. Because you don’t want to roam always in worser condition mode with bad db-levels, both “minimum” and “maximum” were present.
 
