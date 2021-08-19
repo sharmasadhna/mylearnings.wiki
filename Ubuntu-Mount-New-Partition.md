@@ -16,6 +16,6 @@ Also, in our Ubuntu machines logicalVM is present eventhough the disk in storage
 
 To change this, below commands to be used:
 1.   Lsblk : shows the logicalname for (/dev/dm-0) which is “ubuntu--vg-root “
-2.   sudo lvextend -L +100G /dev/hsr9kor-vg/root
+2.   sudo lvextend -L +100G /dev/<USER>-vg/root
 3.   sudo resize2fs /dev/ubuntu-vg/root
 After this df –kh, new size is shown 
