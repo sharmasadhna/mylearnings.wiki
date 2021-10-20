@@ -18,3 +18,6 @@ Ans. 12 address bits are required for representing 4K memory, as
 4K = 2^2 x 2^10  = 2^12
 Therefore 1K = 1024 = 210
 
+**For udev commands**
+https://wiki.archlinux.org/title/udev
+
