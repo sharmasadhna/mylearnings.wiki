@@ -58,8 +58,18 @@ https://stackoverflow.com/questions/21456235/how-nl80211-library-cfg80211-work
 
 https://mitulmodi.wordpress.com/2012/03/21/android-wifi-architecture-wext/
 
-**Subnetting explained by Berry Smith:**
-https://www.youtube.com/watch?v=gOOPP-ceToc
+**Subnetting explained** 
+1.  by Berry Smith:https://www.youtube.com/watch?v=gOOPP-ceToc
+2. Nice article: https://www.freecodecamp.org/news/subnet-cheat-sheet-24-subnet-mask-30-26-27-29-and-other-ip-address-cidr-network-references/?msclkid=ead0ac82ac3111ec80bbaf7c11962b92
+
+**Just a note:** when want to communicate machine A and B:
+
+1. On machine A for an interface run ip addr show: it will show `<IP>/<subnet>`. Here, `<subnet>` means the IP on the machine B to communicate should have starting <subnet> bits same to this IP. i.e 
+
+2. for example If A have 172.17.0.1/16, then B's IP should have <172.17>.x.x (starting 16 bits same) or if A IP is 172.17.0.1/24 then B's IP should be 172.17.0.x (starting 24 bits same) 
+
+3. Making subnet 24 is better then 16, so less of IP's can be wasted concept of CIDR s(Classless Inter-Domain Routing) explained in article linked above.
+So whenver you trying locally to communicate make subnet of 24 or more (can be 27 or anything less than 32) instead of 16 to save IP's
 
 
 
