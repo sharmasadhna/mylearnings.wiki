@@ -58,6 +58,9 @@ https://stackoverflow.com/questions/21456235/how-nl80211-library-cfg80211-work
 
 https://mitulmodi.wordpress.com/2012/03/21/android-wifi-architecture-wext/
 
+**Subnetting explained by Berry Smith:**
+https://www.youtube.com/watch?v=gOOPP-ceToc
+
 
 
 
