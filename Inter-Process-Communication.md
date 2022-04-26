@@ -1,6 +1,11 @@
 # PIPES
-1. Pipes (only b/w related process --> parent --> child) -->unidirectional, only 1 process can read/write, ex: find | grep --> runs on same terminal, running them on different terminals (unrelated process is not possible)
-2. Named Pipes (can be b/w unrelated process, another name FIFO) --> bidirectional
+1. Pipes(Unnamed pipes) (only b/w related process --> parent --> child) -->unidirectional, only 1 process can read/write, ex: find | grep --> runs on same terminal, running them on different terminals (unrelated process is not possible)
+--> system calls --> pipe(fd{2})--> create pipe with 2 File desc, fd1 for write, fd0 for read,
+2. Named Pipes(FIFO) (can be b/w unrelated process,ex: commands on 2 terminals ) --> bidirectional
+--> named pipes files created on system with mkfifo
+--> ex: mkfifo mypipe (on terminal), ls -la mypipe (1st char is p for pipe) --> in 1 terminal find ... > mypipe and in 2nd terminal grep .. < mypipe works now 
+
+
 
 # Shared Memory
 Fastest,
@@ -18,5 +23,23 @@ server can handle multiple clients, with select() API
 libdbus
 system runs dbus daemon(uses libdbus)--> listens to all the clients on the bus --> clients can be informed of other process ex: system uses this for power management (??)
 
+DBus is actually based on unix sockets.
+It only provides a standardized bus architecture to allow many processes to talk to each other without opening a ton of pipes or unix sockets. And it provides a standardized message serialization, which is nice.
+
+A one to one ipc method has a large group of cooperating process can cause a dense mesh. But in case of a Dbus each process can connect to any number of process provided with a grant access. On a common single shared channel a user can connect with his own session or a new session without interfering the session of other user. This greatly increase the performance
+
+Refer the link
+
+https://blogs.gnome.org/abustany/2010/05/20/ipc-performance-the-return-of-the-report/
+
+D Bus is superior to the traditional IPC mechanisms , mainly because of its ease of use, and the extra features it provides. Lemme list the most useful ones:
+
+    If the process which provides you a service you need is not currently running, the D-Bus daemon can wake the service up for you on demand; This way , the other service need not be always running in the background. It is only started when needed.
+    You could use broadcast messages to communicate with several processes at once. All the applications interested in your broadcasts will subscribe to your messages. This might be useful in a scenario where you want multiple applications to respond to an event.
+    D-Bus has various lanugage bindings- so you can use it easily from C/ C++/ Python etc.
+
+Decision making step:
+If an API is more convenient for you, because it allows you to write clear code or less code, then you should use it first. Once you have a working program, with a realistic data usage, then you can evaluate the performance of your program. By evaluating it, tracing it, you can get information on where the bottleneck is. If your bottleneck is IPC speed, then you can switch to a more complicated but faster API. Given a tradeoff between speed and readability, you should pick readability first, then measure. If IPC speed is still an issue, then you can make an informed choice.
+i.e if data is not that big, then choose sockets than shmem, as it involves too much sync and signaling
 
 
