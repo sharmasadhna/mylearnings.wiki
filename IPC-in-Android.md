@@ -1,0 +1,18 @@
+1. System V IPC mechanisms are not supported
+2. Majorly used IPC is Binder (complete framework--> diffrrent components in different layers--> underhood all uses Binder)
+3. in HAL --> Binder + Shared memory, Fast message Queue 
+
+Applications uses intents, messangers to communicate with each other or services.
+1. For activities and broadcast receivers, **intents **are the preferred mechanism for asynchronous IPC
+2. messangers can send/recieve large data with handlers, and this messanger object can be shared b/w applications via intents.
+
+Evey component in android can be restricted with exported=false/true in xml or by setting the permissions
+
+binder driver:
+/dev/binder and /dev/hwbinder
+libbinder libvndbinder libhwbinder
+
+*****************for networking, always use https over http and sslsocket over normal socket
+Some applications use localhost network ports for handling sensitive IPC. You should not use this approach because these interfaces are accessible by other applications on the device. Instead, use an Android IPC mechanism where authentication is possible, such as with a Service. Binding to INADDR_ANY is worse than using loopback because then your application may receive requests from anywhere.
+
+**********************
