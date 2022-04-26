@@ -11,7 +11,7 @@
 Fastest,
 needs synchrinozation technique between 2 process, else memory corruption can happen
 
-#Sockets
+# Sockets
 Domain/Unix socket (AF_LOCAL/AF_UNIX)
 TCP/IP socket can also communicate between different machines --> so can be scaled in multi machine env
 TCP/IP (AF_INET) is comparables speed to AF_UNIX when used with localhost(127.0.0.1)
@@ -19,7 +19,7 @@ no synchronization needed with 1 client/1 server
 server can handle multiple clients, with select() API
 
 
-#Dbus
+# Dbus
 libdbus
 system runs dbus daemon(uses libdbus)--> listens to all the clients on the bus --> clients can be informed of other process ex: system uses this for power management (??)
 
@@ -38,7 +38,7 @@ D Bus is superior to the traditional IPC mechanisms , mainly because of its ease
     You could use broadcast messages to communicate with several processes at once. All the applications interested in your broadcasts will subscribe to your messages. This might be useful in a scenario where you want multiple applications to respond to an event.
     D-Bus has various lanugage bindings- so you can use it easily from C/ C++/ Python etc.
 
-Decision making step:
+# Decision making step:
 If an API is more convenient for you, because it allows you to write clear code or less code, then you should use it first. Once you have a working program, with a realistic data usage, then you can evaluate the performance of your program. By evaluating it, tracing it, you can get information on where the bottleneck is. If your bottleneck is IPC speed, then you can switch to a more complicated but faster API. Given a tradeoff between speed and readability, you should pick readability first, then measure. If IPC speed is still an issue, then you can make an informed choice.
 i.e if data is not that big, then choose sockets than shmem, as it involves too much sync and signaling
 
