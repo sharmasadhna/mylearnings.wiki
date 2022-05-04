@@ -34,22 +34,22 @@ $subject should be changed to reflect your organization's information
 ### 2.2.1 Signing AOSP applications with new releasekey:
 Its a 2 step process, where we need to include our custom releasekey path for the device build
 1.	Save the keys generated in above steps in a folder
-mkdir device/advantech/dltv72/security/ 
-cp ~/.android-certs/* device/advantech/dltv72/security/ 
+mkdir device/<vendor>/<company>/security/ 
+cp ~/.android-certs/* device/<vendor>/<company>/security/ 
 2.	Include relekey path to dlt.mk
 PRODUCT_DEFAULT_DEV_CERTIFICATE := $(LOCAL_PATH)/security/testkey
 	
-After above steps, all the AOSP applications, which are part of the image are signed with advantech certificates.
-### 2.2.2 Signing Advantech Applications with new release key
+After above steps, all the AOSP applications, which are part of the image are signed with vendorcertificates.
+### 2.2.2 Signing vendor Applications with new release key
 Its also a 2 step process:
 
 1.	Create Application specific folder with its own Android.mk and apk file.
-ls device/advantech/dltv72/< App_Name> 
-device/advantech/dltv72/<App_Name>/ Android.mk device/advantech/dltv72/<App_Name>/*.apk 
-2.	 Modify device/advantech/dltv72/<App_Name>/Android.mk, to include below line:
-LOCAL_CERTIFICATE := device/advantech/dltv72/security/platform
+ls device/<vendor>/<company>/< App_Name> 
+device/<vendor>/<company>/<App_Name>/ Android.mk device/<vendor>/<company>/<App_Name>/*.apk 
+2.	 Modify device/<vendor>/<company>/<App_Name>/Android.mk, to include below line:
+LOCAL_CERTIFICATE := device/<vendor>/<company>/security/platform
 
-At the end of above steps application can be built with Advantech certificate, But is still not part of system.img
+At the end of above steps application can be built with vendor certificate, But is still not part of system.img
 For it to be part of system.img, add below in dlt.mk
 PRODUCT_PACKAGES+=<App_Name>
 Note:
@@ -71,9 +71,9 @@ Ans: By default all apk's are signed with build/target/product/security/testkey,
 For example: Settings application, needs to be signed with platform key instead of test-key, hence
 packages/apps/Settings/Android.mk has LOCAL_CERTIFICATE := platform
 As a result, in default case: Settings application will be signed with build/target/product/security/platform,  
-and with custom advantech certificate, i.e. with PRODUCT_DEFAULT_DEV_CERTIFICATE := $(LOCAL_PATH)/security/testkey in dlt.mk, 
-Settings application will be signed with device/advantech/dltv72/security/platform.
+and with custom vendor certificate, i.e. with PRODUCT_DEFAULT_DEV_CERTIFICATE := $(LOCAL_PATH)/security/testkey in dlt.mk, 
+Settings application will be signed with device/<vendor>/<company>/security/platform.
 ## Q3. What is LOCAL_CERTIFICATE:=PRESIGNED
 Ans: It tells the signing script that this APKs are already signed and should not be signed again.
-For example, In android_x86 code Terminal application has LOCAL_CERTIFICATE:=PRESIGNED, and thus during build we are not resigning them with default AOSP keys or with advantech keys.
+For example, In android_x86 code Terminal application has LOCAL_CERTIFICATE:=PRESIGNED, and thus during build we are not resigning them with default AOSP keys or with vendor keys.
 
