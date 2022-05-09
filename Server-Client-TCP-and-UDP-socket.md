@@ -76,4 +76,4 @@ b. addr_length --> actual address length from remote
 5. int connect(int fd, struct sockaddr *remote_host, socklen_t addr_length) 
 a. This is a blocking call. 
 
-
+** The port number and IP address used in the AF_INET socket address structure are expected to follow the network byte ordering (big-endian). This is the opposite of x86's little-endian byte ordering, so these values must be converted.
