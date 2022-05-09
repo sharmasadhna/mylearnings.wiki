@@ -5,11 +5,34 @@
 --> named pipes files created on system with mkfifo
 --> ex: mkfifo mypipe (on terminal), ls -la mypipe (1st char is p for pipe) --> in 1 terminal find ... > mypipe and in 2nd terminal grep .. < mypipe works now 
 
+# Message Queue:
+1. for async communication (client need not wait for server to finish; ex: e-mailing system, pizza shop etc...)
+2. messages remain in message queue, in case the server crashes, or down for sometime, and these messages can be later picked by server when it;s up again. (message queue are maintained in kernel)
+3. If there are multiple messages (load of message is too high)  multiple instances of server can process the data 
+4. ex: of message q in distributed system: Kafka
+5. ordered/unordered Queue 
+* a. ordered: FIFO, all messages must be processed in order, If any order failed to process then q is blocked, (ex: chat application)
+* b. unordered: If any message failed --> put that message to retry q and try with next message, later try again with that message after pushing it back of the q.
 
+## functions:
+1. msgget() --> create or initialize a queue
+2. msgsend()
+3. msgrecv()
+4. msgctl() --> some administrative control/delete q
+Every message in the q --> data + message type (a positive int value; helps server to segregate type of messages).
+Q's are differentiated based on their unique key (process use this key to function on different message Q's)
 
 # Shared Memory
 Fastest,
-needs synchrinozation technique between 2 process, else memory corruption can happen
+needs synchronization technique between 2 process, else memory corruption can happen
+a process writes to a "memory buffer" and other processes can come and read from that "memory buffer"
+Old POSIX functions: 
+1. shmget() --> initialize the shared mem with a key and return shmid, 
+2. shmat() --> attach the processes address space to the shared mem, with shmid
+3. server: initialize shmem if needed,do something and wait for clients
+4. shmdt() : detach address space from shared mem
+5. shmctl(): remove the shared memory
+New API mmap (memory mapped file --> more flexible) in place of shmget, also shm_open is the new API.
 
 # Sockets
 Domain/Unix socket (AF_LOCAL/AF_UNIX)
