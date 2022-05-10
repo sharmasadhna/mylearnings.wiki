@@ -8,11 +8,20 @@ Applications uses intents, messangers to communicate with each other or services
 
 Evey component in android can be restricted with exported=false/true in xml or by setting the permissions
 
-binder driver:
-/dev/binder and /dev/hwbinder
-libbinder libvndbinder libhwbinder
-
 *****************for networking, always use https over http and sslsocket over normal socket
 Some applications use localhost network ports for handling sensitive IPC. You should not use this approach because these interfaces are accessible by other applications on the device. Instead, use an Android IPC mechanism where authentication is possible, such as with a Service. Binding to INADDR_ANY is worse than using loopback because then your application may receive requests from anywhere.
 
 **********************
+
+Binder IPC: binder is an IPC and Remote method invocation framework in Android.
+Client --> Client Stub  ----> Binder driver /dev/binder ---> Server Stub ---> server
+
+With scatter gatther concept in Treble, there is only 1 copy of data is made from client to Server in the whole process.
+To manage binder communication across all the layers--> 3 binder contexts are created thus there different /dev/*binder nodes and different *Managers 
+
+binder driver:
+
+/dev/binder and /dev/hwbinder
+libbinder libvndbinder libhwbinder
+
+https://www.pathpartnertech.com/android-binder-ipc-framework-scatter-gather-optimization/
