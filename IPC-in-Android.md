@@ -14,7 +14,11 @@ Some applications use localhost network ports for handling sensitive IPC. You sh
 **********************
 
 Binder IPC: binder is an IPC and Remote method invocation framework in Android.
-Client --> Client Stub  ----> Binder driver /dev/binder ---> Server Stub ---> server
+
+Client --> Client Stub (Binder Proxies) ----> Binder driver /dev/binder ---> Server Stub (Binder Proxies) ---> server
+
+Client's send request to the relevant *ServiceManager which has already registered the service,
+ServiceManager talks to the /dev/binder (using ioctl calls) and send the request to service and return response back.
 
 With scatter gatther concept in Treble, there is only 1 copy of data is made from client to Server in the whole process.
 To manage binder communication across all the layers--> 3 binder contexts are created thus there different /dev/*binder nodes and different *Managers 
